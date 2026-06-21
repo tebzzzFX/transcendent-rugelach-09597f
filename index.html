@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Renelyn ❤️</title>
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(135deg,#ff7aa2,#ffd6e5);overflow-x:hidden;color:white;text-align:center}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+h1{font-size:4rem;margin:0;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.btn{padding:15px 30px;border:none;border-radius:40px;background:white;color:#ff4f7d;font-weight:bold;cursor:pointer}
+.section{padding:60px 20px}
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+.polaroid{background:white;padding:12px 12px 50px;border-radius:4px;width:280px;box-shadow:0 10px 25px rgba(0,0,0,.3);color:black}
+.polaroid:nth-child(odd){transform:rotate(-4deg)}
+.polaroid:nth-child(even){transform:rotate(4deg)}
+.polaroid img{width:100%;height:300px;object-fit:cover}
+.caption{margin-top:10px;font-weight:bold}
+.cardwrap{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+.card{background:rgba(255,255,255,.18);padding:20px;border-radius:20px;width:220px}
+#letter{display:none;max-width:800px;margin:auto;background:rgba(255,255,255,.18);padding:30px;border-radius:25px}
+.heart,.rose{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.counter{font-size:1.4rem}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+
+<style>
+.fade-photo{animation:fade 6s infinite;}
+@keyframes fade{0%,100%{opacity:1}50%{opacity:.7}}
+#lovePopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;color:white;align-items:center;justify-content:center;text-align:center;padding:20px}
+.typewriter{overflow:hidden;border-right:.15em solid pink;white-space:normal;animation:typing 5s steps(100,end)}
+@keyframes typing{from{max-width:0}to{max-width:100%}}
+.floating-heart{position:fixed;bottom:-20px;animation:floatUp 8s linear infinite;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-120vh)}}
+.music-btn{position:fixed;top:16px;right:16px;z-index:1000;padding:12px 16px;border:none;border-radius:999px;background:#ff4d88;color:white;font-weight:bold;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+
+<div class="hero">
+<h1>Happy Birthday, Ssob ❤️</h1>
+<p class="typewriter">To my Baby, Lablab, Beb — the most beautiful girl in my world.</p>
+<button class="btn" onclick="openLetter()">Open Your Surprise 💌</button>
+</div>
+
+<div class="section">
+<h2>📸 Our Polaroid Memories</h2>
+<div class="polaroids">
+<div class="polaroid"><img src="photo1.jpg"><div class="caption">My favorite person ❤️</div></div>
+<div class="polaroid"><img src="photo2.jpg"><div class="caption">Partners in crime 😎</div></div>
+<div class="polaroid"><img src="photo3.jpg"><div class="caption">The prettiest girl ever 🌸</div></div>
+</div>
+</div>
+
+<div class="section">
+<h2>⏳ Steve ❤️ Renelyn</h2>
+<div id="counter" class="counter"></div>
+</div>
+
+<div class="section">
+<h2>💖 Reasons I Love You</h2>
+<div class="cardwrap">
+<div class="card">🌸 Very Pretty</div>
+<div class="card">🤍 Very Kind</div>
+<div class="card">💕 Loving</div>
+<div class="card">✨ Sweet In Every Way</div>
+<div class="card">❤️ Loves Me Very Much</div>
+</div>
+</div>
+
+<div class="section">
+<div id="letter">
+<h2>💌 To Renelyn</h2>
+<p>
+Happy Birthday, Renelyn. ❤️<br><br>
+Today is all about celebrating you, the amazing girl who makes my days brighter and my life happier.<br><br>
+Thank you for being so loving, caring, patient, and sweet. Every moment with you becomes a memory I want to keep forever.<br><br>
+I hope this birthday brings you as much happiness as you bring into my life every single day.<br><br>
+No matter how many birthdays come and go, I will always be grateful that I get to love someone as beautiful and special as you.<br><br>
+Keep smiling, keep chasing your dreams, and always remember that you are deeply loved and appreciated.<br><br>
+Happy Birthday, my baby. I love you more than words can ever explain, and I can't wait to make even more wonderful memories with you. ❤️<br><br>
+Forever yours,<br><br>
+❤️ Steve
+</p>
+</div>
+</div>
+
+<script>
+const startDate=new Date("2025-01-12");
+function updateCounter(){
+ let diff=new Date()-startDate;
+ let d=Math.floor(diff/86400000)-1;
+ document.getElementById('counter').innerHTML=d+" beautiful days together ❤️";
+}
+updateCounter();
+
+function drop(){
+ const e=document.createElement('div');
+ e.className=Math.random()>.5?'heart':'rose';
+ e.innerHTML=e.className==='heart'?'❤️':'🌹';
+ e.style.left=Math.random()*100+'vw';
+ e.style.fontSize=(20+Math.random()*20)+'px';
+ e.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),10000);
+}
+setInterval(drop,300);
+
+function openLetter(){
+ document.getElementById('letter').style.display='block';
+ document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+ fireworks();
+}
+
+const c=document.getElementById('fireworks');
+const x=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();onresize=resize;
+
+function fireworks(){
+ for(let i=0;i<25;i++){
+   setTimeout(()=>burst(Math.random()*c.width,Math.random()*c.height/2),i*120);
+ }
+}
+function burst(cx,cy){
+ for(let i=0;i<60;i++){
+   let a=Math.random()*Math.PI*2,s=Math.random()*5+2;
+   let p={x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60};
+   animate(p);
+ }
+}
+function animate(p){
+ function f(){
+   x.fillStyle="rgba(255,255,255,.25)";
+   x.fillRect(0,0,c.width,c.height);
+   x.beginPath();x.arc(p.x,p.y,2,0,7);x.fillStyle="gold";x.fill();
+   p.x+=p.vx;p.y+=p.vy;p.l--;
+   if(p.l>0) requestAnimationFrame(f);
+ }
+ f();
+}
+</script>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+<audio id="bgm" loop>
+<source src="risk-it-all.mp3" type="audio/mpeg">
+</audio>
+
+<div id="lovePopup" onclick="this.style.display='none'">
+<div>
+<h1>💖 I Love You 💖</h1>
+<p>Happy Birthday, My Love. You make every day beautiful.</p>
+<p>(Tap anywhere to close)</p>
+</div>
+</div>
+
+<script>
+function toggleMusic(){
+ const a=document.getElementById('bgm');
+ if(a.paused){a.play().catch(()=>{});} else {a.pause();}
+}
+setTimeout(()=>{
+ const p=document.getElementById('lovePopup');
+ if(p) p.style.display='flex';
+},4000);
+
+for(let i=0;i<20;i++){
+ const h=document.createElement('div');
+ h.className='floating-heart';
+ h.innerHTML='💖';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDelay=(Math.random()*8)+'s';
+ document.body.appendChild(h);
+}
+
+function nextBirthdayCountdown(){
+ const now=new Date();
+ let next=new Date(now.getFullYear()+1,0,1);
+ const diff=next-now;
+ const days=Math.floor(diff/86400000);
+ const el=document.getElementById('nextBirthdayCountdown');
+ if(el) el.innerHTML='🎂 Days until next birthday surprise: '+days;
+}
+setInterval(nextBirthdayCountdown,1000);
+</script>
+
+<div id="nextBirthdayCountdown" style="margin:20px;font-weight:bold;"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const audio=document.getElementById('bgm');
+  const btn=document.querySelector('.music-btn');
+  let started=false;
+
+  function startMusic(){
+    if(started) return;
+    started=true;
+    audio.volume=0.5;
+    audio.play().then(()=>{
+      btn.textContent='⏸ Pause Music';
+    }).catch(()=>{
+      btn.textContent='🎵 Play Music';
+    });
+  }
+
+  document.body.addEventListener('click', startMusic, {once:true});
+
+  window.toggleMusic=function(){
+    if(audio.paused){
+      audio.play();
+      btn.textContent='⏸ Pause Music';
+    }else{
+      audio.pause();
+      btn.textContent='🎵 Play Music';
+    }
+  }
+});
+</script>
+</body>
+</html>
